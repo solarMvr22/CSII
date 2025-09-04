@@ -1,0 +1,205 @@
+#week1's Hw !!DUE 9/3/2024!!
+import datetime
+
+def create_contact() -> dict:
+    """
+    Prompt user for input and create a contact dictionary.
+    Required: first_name, last_name, phone
+    Optional: email, address, category, notes
+    Auto: created_date, last_modified
+    """
+    first_name = input("First name: ").strip()
+    last_name = input("Last name: ").strip()
+    phone = input("Phone: ").strip()
+
+    if not first_name or not last_name or not phone:
+        print("First name, last name, and phone are required.")
+        return {}
+
+    email = input("Email (optional): ").strip()
+    street = input("Street (optional): ").strip()
+    city = input("City (optional): ").strip()
+    state = input("State (optional): ").strip()
+    zip_code = input("Zip code (optional): ").strip()
+    category = input("Category (optional): ").strip()
+    notes = input("Notes (optional): ").strip()
+
+    today = datetime.date.today().isoformat()
+    contact = {
+        "first_name": first_name,
+        "last_name": last_name,
+        "phone": phone,
+        "email": email,
+        "address": {
+            "street": street,
+            "city": city,
+            "state": state,
+            "zip_code": zip_code
+        },
+        "category": category,
+        "notes": notes,
+        "created_date": today,
+        "last_modified": today
+    }
+    return contact
+
+
+def add_contact(contacts_db: dict, contact_data: dict) -> str | None:
+    """
+    Add a new contact to the database.
+    """
+    if not contact_data:
+        return None
+    new_id = f"contact_{len(contacts_db) + 1:03d}"
+    contacts_db[new_id] = contact_data
+    return new_id
+
+
+def display_contact(contacts_db: dict, contact_id: str) -> bool:
+    """
+    Display a formatted view of a single contact.
+    """
+    contact = contacts_db.get(contact_id)
+    if not contact:
+        print("Contact not found.")
+        return False
+
+    print(f"[{contact_id}] {contact['first_name']} {contact['last_name']}")
+    print(f"  Phone: {contact['phone']}")
+    print(f"  Email: {contact['email']}")
+    print(f"  Category: {contact['category']}")
+    print(f"  Notes: {contact['notes']}")
+    return True
+
+
+def list_all_contacts(contacts_db: dict) -> None:
+    """
+    Display a summary list of all contacts.
+    """
+    if not contacts_db:
+        print("No contacts in database.")
+        return
+    for cid, cdata in contacts_db.items():
+        print(f"[{cid}] {cdata['first_name']} {cdata['last_name']} - {cdata['phone']}")
+
+
+def main_menu():
+    contacts = {}
+    while True:
+        print("\nContact Manager")
+        print("1. Add new contact")
+        print("2. List all contacts")
+        print("3. Exit")
+
+        choice = input("Select option: ").strip()
+
+        if choice == "1":
+            contact = create_contact()
+            cid = add_contact(contacts, contact)
+            if cid:
+                print(f"Added {cid}.")
+        elif choice == "2":
+            list_all_contacts(contacts)
+        elif choice == "3":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid option, try again.")
+
+
+if __name__ == "__main__":
+    main_menu()
+
+
+##I used AI to Debug***
+'''
+def create_contact() -> dict:
+    """
+    Prompt user for input and create a contact dictionary.
+    Required: first_name, last_name, phone
+    Optional: email, address, category, notes
+    Auto: created_date, last_modified
+    """
+    # TODO: implement input collection and validation
+    contact = {
+        "first_name": "",
+        "last_name": "",
+        "phone": "",
+        "email": "", 
+        "address": {
+            "street": "",
+            "city": "",
+            "state": "",
+            "zip_code": ""
+        },
+        "category": "",
+        "notes": "",
+        "created_date": datetime.date.today().isoformat(),
+        "last_modified": datetime.date.today().isoformat()
+    return contact
+
+
+def add_contact(contacts_db: dict, contact_data: dict) -> str | None:
+    """
+    Add a new contact to the database
+    """
+    # TODO: generate next ID
+    # Example idea:
+    # new_id = f"c{len(contacts_db) + 1}"
+    return None
+
+
+def display_contact(contacts_db: dict, contact_id: str) -> bool:
+    """
+    Display a formatted view of a single contact.
+    """
+    # TODO: implement
+    return False
+
+
+def list_all_contacts(contacts_db: dict) -> None:
+    """
+    Display a summary list of all contacts.
+    """
+    # TODO: implement
+    pass
+
+
+# --- Menu scaffolding ---
+
+def main_menu():
+    """
+    Display the main menu and handle user choices.
+    """
+    contacts = {}
+    while True:
+        print("\nContact Manager")
+        print("1. Add new contact")
+        print("2. List all contacts")
+        print("3. Exit")
+
+        choice = input("Select option: ").strip()
+
+        if choice == "1":
+            contact = create_contact()
+            add_contact(contacts, contact)
+        elif choice == "2":
+            list_all_contacts(contacts)
+        elif choice == "3":
+            print("Exiting...")
+            break
+        else:
+            print("Invalid option, try again.")
+
+
+def run_contact_manager():
+    """
+    Entry point for the program.
+    """
+    main_menu()
+
+
+if __name__ == "__main__":
+    run_contact_manager()
+    '''
+    

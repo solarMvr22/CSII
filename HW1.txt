@@ -71,7 +71,6 @@ def display_contact(contacts_db: dict, contact_id: str) -> bool:
     print(f"  Notes: {contact['notes']}")
     return True
 
-
 def list_all_contacts(contacts_db: dict) -> None:
     """
     Display a summary list of all contacts.
@@ -81,7 +80,6 @@ def list_all_contacts(contacts_db: dict) -> None:
         return
     for cid, cdata in contacts_db.items():
         print(f"[{cid}] {cdata['first_name']} {cdata['last_name']} - {cdata['phone']}")
-
 
 def main_menu():
     contacts = {}
@@ -137,7 +135,6 @@ def create_contact() -> dict:
         "created_date": datetime.date.today().isoformat(),
         "last_modified": datetime.date.today().isoformat()
     return contact
-
 
 def add_contact(contacts_db: dict, contact_data: dict) -> str | None:
     """

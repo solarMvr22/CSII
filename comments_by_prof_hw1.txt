@@ -1,0 +1,11 @@
+1. Grading Rubric:
+   * Testing & Documentation--5 out 10
+   * Code Quality -- Bonus + 5
+   * User Interface -- 10 out of 15
+   * Advanced Operations -- 0 out of 35
+   * Core Contact Management -- 30 out of 40
+2. Total: 50 out of 100.
+
+Keep up the good work!
+
+Dr. X. W.

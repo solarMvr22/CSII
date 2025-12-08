@@ -1,0 +1,16 @@
+Part I              38.5 out of 40
+Part II             49 out of 50
+Part II Grading Rubrics:
+Problem 1:              25 out of 25
+    Case insensitive:   5 out of 5
+    Open and read file: 10 out of 10
+    Count line:         10 out of 10
+    
+Problem 3:              24 out of 25
+    convert numbers:    5 out of 5
+    parse operators:    10 out of 10 
+    Exception handling: 9 out of 10
+
+Comments:
+    Line 38: comparing a floating number == to 0 (int) can be 
+            falsely False due to floating representation of numbers
